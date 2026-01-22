@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Grid Gallery</title>
+    <style>
+        /* --- 1. Base Setup --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a; /* Dark background for contrast */
+            color: #fff;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* --- 2. CSS Grid Container --- */
+        .gallery-container {
+            display: grid;
+            /* The Magic Line: creates columns that fill space but never shrink below 280px */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; /* Space between images */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- 3. Gallery Item & Hover Logic --- */
+        .gallery-item {
+            position: relative;
+            overflow: hidden; /* Key: keeps the zoomed image inside the box */
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            cursor: pointer;
+            height: 350px; /* Fixed height for uniformity */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image fills box without distortion */
+            transition: transform 0.5s ease; /* Smooth zoom transition */
+            display: block;
+        }
+
+        /* The Overlay (Hidden by default) */
+        .overlay {
+            position: absolute;
+            inset: 0; /* Short for top:0; right:0; bottom:0; left:0; */
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0; /* Invisible initially */
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            transform: translateY(20px); /* Push down slightly */
+            transition: transform 0.3s ease;
+        }
+
+        .overlay p {
+            font-size: 0.9rem;
+            color: #ddd;
+            transform: translateY(20px);
+            transition: transform 0.3s ease 0.1s; /* 0.1s delay */
+        }
+
+        /* --- 4. Hover Effects --- */
+        /* Zoom the image */
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Fade in the overlay */
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* Slide text up */
+        .gallery-item:hover .overlay h3,
+        .gallery-item:hover .overlay p {
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Visual Perspectives</h1>
+
+    <div class="gallery-container">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80" alt="Mountain Landscape">
+            <div class="overlay">
+                <h3>High Peaks</h3>
+                <p>Nature / Mountains</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&q=80" alt="Green Valley">
+            <div class="overlay">
+                <h3>Serenity</h3>
+                <p>Nature / Valley</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&q=80" alt="Forest Mist">
+            <div class="overlay">
+                <h3>Misty Woods</h3>
+                <p>Nature / Forest</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="Foggy Mountains">
+            <div class="overlay">
+                <h3>Morning Fog</h3>
+                <p>Atmosphere / Calm</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80" alt="Lake View">
+            <div class="overlay">
+                <h3>Reflections</h3>
+                <p>Water / Lake</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=600&q=80" alt="Snowy Peaks">
+            <div class="overlay">
+                <h3>Winter Chill</h3>
+                <p>Season / Snow</p>
+            </div>
+        </div>
+	
+	<div class="gallery-item">
+            <img src="https://img.freepik.com/free-photo/tropical-beach-paradise-with-palm-trees-turquoise-water_23-2151975534.jpg?semt=ais_hybrid&w=740&q=80" alt="Tropical Summer">
+            <div class="overlay">
+                <h3>Tropical Summer</h3>
+                <p>Season / Summer</p>
+            </div>
+        </div>
+
+	<div class="gallery-item">
+            <img src="https://images.ctfassets.net/gs7omblh2bkt/56IEMnHikWnErkguU80oZB/af4086045e21cbc9417af901512e40e9/severe-weather-tornado-damage.webp" alt="Tornado">
+            <div class="overlay">
+                <h3>Tornado</h3>
+                <p>Tornado/Storm</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
